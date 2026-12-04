@@ -30,11 +30,7 @@ Una política opcional, sin secretos, puede guardarse en
 ```json
 {
   "preferredSource": "figma-official",
-  "fallbackSources": [
-    "figma-desktop",
-    "desktop-bridge",
-    "rest-snapshot"
-  ],
+  "fallbackSources": ["figma-desktop", "desktop-bridge", "rest-snapshot"],
   "fallbackMode": "ask",
   "reuseCachedExtraction": true
 }

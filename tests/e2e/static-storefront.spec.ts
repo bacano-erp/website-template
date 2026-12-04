@@ -57,10 +57,11 @@ test.describe("what crawlers get", () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto("/catalogo/");
-    // By the product link, not by text: the website gate keeps the store inside
-    // a <noscript> until it confirms the live configuration, a browser without
-    // JavaScript renders it, and Playwright's text engine skips <noscript> by
-    // design — so getByText would miss what the visitor actually sees.
+    // By the product link, not by text: when the build could not read the
+    // website's configuration, the gate keeps the store inside a <noscript>
+    // until it confirms it live, a browser without JavaScript renders it, and
+    // Playwright's text engine skips <noscript> by design — so getByText would
+    // miss what the visitor actually sees.
     const product = page
       .locator('a[href="/producto/producto-de-ejemplo/"]')
       .first();

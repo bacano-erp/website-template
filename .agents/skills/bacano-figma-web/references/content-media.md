@@ -30,11 +30,13 @@ const content = createContentManagementClient({
 });
 
 const matches = await content.listMedia({ search: "hero juguetes" });
-const media = matches.items[0] ?? await content.uploadImage({
-  file: await readFile("./exports/hero-juguetes-desktop.png"),
-  fileName: "Hero juguetes para bebé desktop",
-  altText: "Niña jugando con bloques de colores",
-});
+const media =
+  matches.items[0] ??
+  (await content.uploadImage({
+    file: await readFile("./exports/hero-juguetes-desktop.png"),
+    fileName: "Hero juguetes para bebé desktop",
+    altText: "Niña jugando con bloques de colores",
+  }));
 
 console.log(media.fileId);
 ```

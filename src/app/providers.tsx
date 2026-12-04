@@ -1,5 +1,6 @@
 "use client";
 
+import type { ResolvedWebsitePublicConfig } from "@bacano/sdk";
 import { BacanoWebsiteGate } from "@bacano/sdk/react";
 import { I18nProvider } from "@heroui/react";
 import type { ReactNode } from "react";
@@ -16,14 +17,27 @@ import { getBacanoEnv } from "@/lib/bacano/env";
  *
  * Outside everything else on purpose: while the screen is active nothing below
  * it mounts, so Clerk and the SDK never initialise and no measurement fires.
- * The exported HTML keeps the catalogue inside a `<noscript>` while the gate
- * checks the configuration, so crawlers and visitors without JavaScript still
- * see the store. A failure to read the configuration opens the site rather
- * than taking it down. See STOREFRONT_CONSTRUCTION.md in @bacano/sdk.
+ *
+ * `initialConfig` is the configuration the build read
+ * (`getInitialWebsiteConfig`, in the root layout). When it says construction
+ * is off, the store is painted straight from the exported HTML and the gate
+ * confirms live behind it, switching to the construction screen if that
+ * changed since the last publish: after switching construction on or off in
+ * Bacano, publish again. Without it (a build that could not reach Bacano) the
+ * exported HTML keeps the store inside a `<noscript>` until the live check
+ * answers, so crawlers and visitors without JavaScript still see it. A failure
+ * to read the configuration opens the site rather than taking it down. See
+ * STOREFRONT_CONSTRUCTION.md in @bacano/sdk.
  */
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({
+  children,
+  initialConfig,
+}: {
+  children: ReactNode;
+  initialConfig?: ResolvedWebsitePublicConfig | null;
+}) {
   return (
-    <BacanoWebsiteGate config={getBacanoEnv()}>
+    <BacanoWebsiteGate config={getBacanoEnv()} initialConfig={initialConfig}>
       <StorefrontProviders>{children}</StorefrontProviders>
     </BacanoWebsiteGate>
   );

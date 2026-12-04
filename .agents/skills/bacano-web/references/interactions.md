@@ -29,16 +29,26 @@ import { useBacanoCta } from "@bacano/sdk/react";
 import { BacanoForm } from "@bacano/sdk/react/forms";
 import type { WebsitePublishedForm } from "@bacano/sdk";
 
-export function ContactSection({ initialForm }: { initialForm: WebsitePublishedForm }) {
+export function ContactSection({
+  initialForm,
+}: {
+  initialForm: WebsitePublishedForm;
+}) {
   const track = useBacanoCta({
-    ctaId: "hero-contact", placement: "hero", formKey: initialForm.key,
+    ctaId: "hero-contact",
+    placement: "hero",
+    formKey: initialForm.key,
   });
-  return <>
-    <a href="#contact" onClick={track}>Hablemos de tu proyecto</a>
-    <section id="contact">
-      <BacanoForm formKey={initialForm.key} initialForm={initialForm} />
-    </section>
-  </>;
+  return (
+    <>
+      <a href="#contact" onClick={track}>
+        Hablemos de tu proyecto
+      </a>
+      <section id="contact">
+        <BacanoForm formKey={initialForm.key} initialForm={initialForm} />
+      </section>
+    </>
+  );
 }
 ```
 
@@ -79,21 +89,35 @@ export function useContactFlow(formKey: string, visible: boolean) {
   const submissionKey = useRef(crypto.randomUUID());
   async function submit(values: BacanoFormValues, valid: boolean) {
     if (!tracking.beginSubmit()) return;
-    if (!valid) { tracking.fail("validation"); return; }
-    if (!client || !definition.form) { tracking.fail("unavailable"); return; }
+    if (!valid) {
+      tracking.fail("validation");
+      return;
+    }
+    if (!client || !definition.form) {
+      tracking.fail("unavailable");
+      return;
+    }
     try {
       const form = definition.form;
       const result = await client.forms.submitResponse({
-        formKey: form.key, formVersion: form.version,
+        formKey: form.key,
+        formVersion: form.version,
         definitionHash: form.definitionHash,
-        idempotencyKey: submissionKey.current, values,
+        idempotencyKey: submissionKey.current,
+        values,
       });
-      if (!result.accepted) { tracking.fail("rejected"); return result; }
+      if (!result.accepted) {
+        tracking.fail("rejected");
+        return result;
+      }
       tracking.complete(result);
       return result;
     } catch (error) {
-      tracking.fail(error instanceof WebsiteError && error.code === "NETWORK_ERROR"
-        ? "network" : "rejected");
+      tracking.fail(
+        error instanceof WebsiteError && error.code === "NETWORK_ERROR"
+          ? "network"
+          : "rejected",
+      );
       throw error; // La UI ofrece reintento conservando datos y submissionKey.
     }
   }
@@ -121,15 +145,26 @@ import { BacanoForm } from "@bacano/sdk/react/forms";
 export function ProductInquiry() {
   const [open, setOpen] = useState(false);
   const track = useBacanoCta({
-    ctaId: "product-inquiry", placement: "product_detail", formKey: "asesoria",
+    ctaId: "product-inquiry",
+    placement: "product_detail",
+    formKey: "asesoria",
   });
-  return <>
-    <button onClick={() => { track(); setOpen(true); }}>Solicitar asesoría</button>
-    <section hidden={!open} aria-label="Asesoría">
-      <button onClick={() => setOpen(false)}>Cerrar</button>
-      <BacanoForm formKey="asesoria" visible={open} />
-    </section>
-  </>;
+  return (
+    <>
+      <button
+        onClick={() => {
+          track();
+          setOpen(true);
+        }}
+      >
+        Solicitar asesoría
+      </button>
+      <section hidden={!open} aria-label="Asesoría">
+        <button onClick={() => setOpen(false)}>Cerrar</button>
+        <BacanoForm formKey="asesoria" visible={open} />
+      </section>
+    </>
+  );
 }
 ```
 

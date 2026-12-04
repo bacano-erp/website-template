@@ -3,14 +3,14 @@
 Usar este control en toda web construida con `@bacano/sdk`. Clasificar primero
 estas seis capacidades, antes de evaluar si su implementación es correcta:
 
-| Capacidad | Estado permitido |
-| --- | --- |
-| Catálogo estático | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
+| Capacidad                         | Estado permitido                   |
+| --------------------------------- | ---------------------------------- |
+| Catálogo estático                 | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
 | Precio y disponibilidad dinámicos | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
 | Configuración pública del website | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
-| Vista previa editorial | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
-| Marketing y analítica | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
-| Funciones transaccionales | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
+| Vista previa editorial            | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
+| Marketing y analítica             | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
+| Funciones transaccionales         | `ACTIVA`, `INACTIVA` o `BLOQUEADA` |
 
 `INACTIVA` significa que la capacidad está apagada intencionalmente y no hace
 parte del lanzamiento. `BLOQUEADA` significa que el sitio pretende usarla, pero

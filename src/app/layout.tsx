@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { getInitialWebsiteConfig } from "@/lib/bacano/initial-config";
 import { requireSiteUrl } from "@/lib/site-url";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -23,15 +24,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const initialConfig = await getInitialWebsiteConfig();
   return (
     <html lang="es">
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <Providers>
+        <Providers initialConfig={initialConfig}>
           <SiteShell>{children}</SiteShell>
         </Providers>
       </body>

@@ -7,9 +7,9 @@ negocio.
 
 Antes de programar, registrar por ruta:
 
-| Ruta | Frame | Componente | Fuente | Content | Localizador | Responsive | Preview | Estado |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | Home desktop/mobile | `Hero` | Content | `hero_inicio` | entrada V1 | 2 frames | activa | pendiente |
+| Ruta | Frame               | Componente | Fuente  | Content       | Localizador | Responsive | Preview | Estado    |
+| ---- | ------------------- | ---------- | ------- | ------------- | ----------- | ---------- | ------- | --------- |
+| `/`  | Home desktop/mobile | `Hero`     | Content | `hero_inicio` | entrada V1  | 2 frames   | activa  | pendiente |
 
 Fuentes posibles: Content, catálogo estático, live state, public config,
 checkout, auth u otra operación documentada del SDK.

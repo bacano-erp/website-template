@@ -8,14 +8,14 @@ convierte en base de datos y los componentes no dependen de datos temporales.
 
 Antes de crear campos o fixtures, asignar cada valor a una fuente:
 
-| Información | Fuente habitual |
-| --- | --- |
-| Títulos, textos, banners y bloques editoriales | Bacano Content |
+| Información                                           | Fuente habitual                               |
+| ----------------------------------------------------- | --------------------------------------------- |
+| Títulos, textos, banners y bloques editoriales        | Bacano Content                                |
 | Campos, opciones, pasos y validaciones de formularios | Formularios de Bacano; nunca tipos de Content |
-| Productos, variantes, precios y disponibilidad | Catálogo y live state del SDK |
-| Legal, branding y configuración del sitio | `publicConfig` |
-| Carrito, checkout, cliente y pedidos | Módulo correspondiente del SDK |
-| Etiquetas permanentes de interfaz | Código e i18n del storefront |
+| Productos, variantes, precios y disponibilidad        | Catálogo y live state del SDK                 |
+| Legal, branding y configuración del sitio             | `publicConfig`                                |
+| Carrito, checkout, cliente y pedidos                  | Módulo correspondiente del SDK                |
+| Etiquetas permanentes de interfaz                     | Código e i18n del storefront                  |
 
 No duplicar en Content información que ya tiene una fuente funcional. Un valor
 visible en Figma no implica que sea editorial.
@@ -224,7 +224,7 @@ escribir:
    dependencias y confirmar nuevamente. Una actualización de lista debe enviar
    todos los elementos que deben permanecer, incluidos sus IDs existentes.
 10. Publicar o modificar una entrada publicada solo con
-   `content_entries:publish` y una aprobación humana explícita.
+    `content_entries:publish` y una aprobación humana explícita.
 
 Nunca exponer el token en el navegador, commit, blueprint, salida de consola o
 chat. Nunca convertir el blueprint en una importación implícita ni usar GraphQL

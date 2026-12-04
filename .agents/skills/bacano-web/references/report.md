@@ -12,9 +12,9 @@
 
 Antes del dictamen incluir una tabla corta:
 
-| Capacidad | Estado | ¿Bloquea este lanzamiento? | Evidencia |
-| --- | --- | --- | --- |
-| Catálogo estático, estado vivo, public-config, preview, marketing, transacciones | ACTIVA/INACTIVA/BLOQUEADA | Sí/No | configuración, código o prueba |
+| Capacidad                                                                        | Estado                    | ¿Bloquea este lanzamiento? | Evidencia                      |
+| -------------------------------------------------------------------------------- | ------------------------- | -------------------------- | ------------------------------ |
+| Catálogo estático, estado vivo, public-config, preview, marketing, transacciones | ACTIVA/INACTIVA/BLOQUEADA | Sí/No                      | configuración, código o prueba |
 
 No exigir pruebas a una capacidad `INACTIVA`. Una capacidad `BLOQUEADA` debe
 explicar la dependencia ausente y su impacto.
@@ -55,15 +55,15 @@ flujos externos realmente ejecutados. Separar pruebas locales de producción.
 
 Incluir siempre esta sección:
 
-| Control | Resultado | Evidencia |
-| --- | --- | --- |
-| Instancias de `BacanoClient` y `BacanoProvider` | cantidad | archivos o prueba |
-| Operaciones GraphQL en carga inicial | cantidad y nombres | trace/HAR |
-| Operaciones duplicadas | cantidad, nombres y causa | variables y fase |
-| Datos estáticos | inventario | HTML, snapshot o build |
-| Datos actualizados en runtime | inventario | requests observados |
-| Static First | cumple/no cumple/no verificado | conclusión |
-| Preview | cumple/no cumple/no aplica/no verificado | conclusión |
+| Control                                         | Resultado                                | Evidencia              |
+| ----------------------------------------------- | ---------------------------------------- | ---------------------- |
+| Instancias de `BacanoClient` y `BacanoProvider` | cantidad                                 | archivos o prueba      |
+| Operaciones GraphQL en carga inicial            | cantidad y nombres                       | trace/HAR              |
+| Operaciones duplicadas                          | cantidad, nombres y causa                | variables y fase       |
+| Datos estáticos                                 | inventario                               | HTML, snapshot o build |
+| Datos actualizados en runtime                   | inventario                               | requests observados    |
+| Static First                                    | cumple/no cumple/no verificado           | conclusión             |
+| Preview                                         | cumple/no cumple/no aplica/no verificado | conclusión             |
 
 Para cada incumplimiento indicar severidad, efecto y recomendación. No afirmar
 que no hubo requests cuando no se capturó un trace real.

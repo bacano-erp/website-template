@@ -10,8 +10,9 @@ función apagada en un bloqueo artificial.
 - Identificar framework, modo estático/híbrido/SSR, hosting y dominio canónico.
 - Verificar un único cliente/provider de Bacano y ausencia de GraphQL directo.
 - Si el sitio admite modo construcción, verificar `BacanoWebsiteGate` por fuera
-  de auth y marketing, fallback estático `<noscript>`, actualización en runtime
-  y vista previa temporal.
+  de auth y marketing, `initialConfig` leído en el build (pinta la tienda de una
+  vez si construcción está apagada; si no, fallback estático `<noscript>`),
+  actualización en runtime y vista previa temporal.
 - Confirmar que fallos de Content, marketing o servicios externos degradan sin
   vaciar la página ni bloquear navegación.
 - Ejecutar los controles definidos por el proyecto: instalación reproducible,
